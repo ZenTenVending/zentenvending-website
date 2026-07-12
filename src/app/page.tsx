@@ -1,382 +1,470 @@
-import { CTAButtons } from "@/components/CTAButtons";
+import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
+import { CTAButtons } from "@/components/CTAButtons";
 
-const steps = [
+export const metadata: Metadata = {
+  title: { absolute: "Smart Vending in North Dallas | ZenTen Vending" },
+  description:
+    "Owner-led smart vending and custom office pantry service for qualifying workplaces and communities across North Dallas and North DFW.",
+  alternates: { canonical: "/" },
+};
+
+const locationTypes = [
   {
-    number: "1",
-    title: "We Visit Your Space",
+    title: "Apartment communities",
     description:
-      "We assess your location, foot traffic, and what products your people want.",
+      "Give residents and guests convenient access to cold drinks, snacks, and everyday favorites.",
   },
   {
-    number: "2",
-    title: "We Install for Free",
+    title: "Offices & coworking",
     description:
-      "We place a smart cooler customized to your space. No contracts, no cost, no hassle.",
+      "Add a modern breakroom amenity without handing your team another program to operate.",
   },
   {
-    number: "3",
-    title: "We Keep It Running",
+    title: "Warehouses & production",
     description:
-      "We handle stocking, maintenance, and everything in between. You just enjoy the amenity.",
+      "Make refreshments available near the people who need them, including outside traditional lunch hours.",
+  },
+  {
+    title: "Professional spaces",
+    description:
+      "Create a polished, self-serve option for employees, visitors, and customers in shared spaces.",
   },
 ];
 
-const features = [
+const process = [
   {
-    title: "Cashless & Contactless",
+    number: "01",
+    title: "Start with a short conversation",
     description:
-      "Apple Pay, Google Pay, credit, and debit. No coins, no dollar bills, no jams.",
-    icon: (
-      <svg className="h-8 w-8" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor">
-        <path strokeLinecap="round" strokeLinejoin="round" d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75 3h15a2.25 2.25 0 002.25-2.25V6.75A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25v10.5A2.25 2.25 0 004.5 19.5z" />
-      </svg>
-    ),
+      "Tell us about your location, who uses the space, and what you want the amenity to accomplish.",
   },
   {
-    title: "Touchscreen Display",
+    number: "02",
+    title: "Review the space together",
     description:
-      "Browse products, see nutrition info, and pay — all on a modern interface.",
-    icon: (
-      <svg className="h-8 w-8" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor">
-        <path strokeLinecap="round" strokeLinejoin="round" d="M10.5 1.5H8.25A2.25 2.25 0 006 3.75v16.5a2.25 2.25 0 002.25 2.25h7.5A2.25 2.25 0 0018 20.25V3.75a2.25 2.25 0 00-2.25-2.25H13.5m-3 0V3h3V1.5m-3 0h3m-3 18.75h3" />
-      </svg>
-    ),
+      "We look at placement, expected use, access, and the product mix that makes sense for your audience.",
   },
   {
-    title: "Smart Inventory",
+    number: "03",
+    title: "Launch a tailored setup",
     description:
-      "Our coolers track what sells so the machine always has what your people want.",
-    icon: (
-      <svg className="h-8 w-8" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor">
-        <path strokeLinecap="round" strokeLinejoin="round" d="M3.75 3v11.25A2.25 2.25 0 006 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0118 16.5h-2.25m-7.5 0h7.5m-7.5 0l-1 3m8.5-3l1 3m0 0l.5 1.5m-.5-1.5h-9.5m0 0l-.5 1.5m.75-9l3-1.5-3-1.5" />
-      </svg>
-    ),
+      "For approved locations, we coordinate installation and stocking around the plan we agreed on.",
   },
   {
-    title: "Custom Product Mix",
+    number: "04",
+    title: "Learn and adjust",
     description:
-      "Healthy options, energy drinks, local favorites — tailored to your location.",
-    icon: (
-      <svg className="h-8 w-8" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor">
-        <path strokeLinecap="round" strokeLinejoin="round" d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.324.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 011.37.49l1.296 2.247a1.125 1.125 0 01-.26 1.431l-1.003.827c-.293.24-.438.613-.431.992a6.759 6.759 0 010 .255c-.007.378.138.75.43.99l1.005.828c.424.35.534.954.26 1.43l-1.298 2.247a1.125 1.125 0 01-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.57 6.57 0 01-.22.128c-.331.183-.581.495-.644.869l-.213 1.28c-.09.543-.56.941-1.11.941h-2.594c-.55 0-1.02-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 01-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 01-1.369-.49l-1.297-2.247a1.125 1.125 0 01.26-1.431l1.004-.827c.292-.24.437-.613.43-.992a6.932 6.932 0 010-.255c.007-.378-.138-.75-.43-.99l-1.004-.828a1.125 1.125 0 01-.26-1.43l1.297-2.247a1.125 1.125 0 011.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.087.22-.128.332-.183.582-.495.644-.869l.214-1.281z" />
-        <path strokeLinecap="round" strokeLinejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-      </svg>
-    ),
+      "Sales visibility and direct feedback help us refine the mix as we learn what people actually choose.",
+  },
+];
+
+const technology = [
+  {
+    eyebrow: "PAYMENT",
+    title: "Cashless checkout",
+    description:
+      "Support for major cards and mobile wallets keeps the experience familiar and quick.",
+  },
+  {
+    eyebrow: "EXPERIENCE",
+    title: "Touchscreen browsing",
+    description:
+      "A modern interface makes it easy to browse items, view details, and complete a purchase.",
+  },
+  {
+    eyebrow: "VISIBILITY",
+    title: "Remote inventory insight",
+    description:
+      "Product-level data helps the service team plan restocking and understand what is moving.",
+  },
+  {
+    eyebrow: "SELECTION",
+    title: "A mix built for your location",
+    description:
+      "We start with your preferences and adjust the assortment using demand and feedback.",
+  },
+];
+
+const faqs = [
+  {
+    question: "What does a qualifying host pay for smart vending?",
+    answer:
+      "ZenTen does not charge qualifying hosts equipment purchase, rental, stocking, routine service, or maintenance fees. Employees, residents, and guests purchase their own items. The host provides an approved location and reasonable service access; we confirm fit before moving forward. Pantry service is a separate, employer-funded program.",
+  },
+  {
+    question: "How do you decide whether a location is a good fit?",
+    answer:
+      "We look at the people who regularly use the space, the placement opportunity, expected demand, and service logistics. A short conversation is usually enough to decide whether an on-site review makes sense.",
+  },
+  {
+    question: "Who chooses the products?",
+    answer:
+      "We build the opening assortment with your audience in mind, then use purchase patterns and feedback to guide changes. The goal is a useful mix, not a one-size-fits-all planogram.",
+  },
+  {
+    question: "What is the difference between vending and pantry service?",
+    answer:
+      "With smart vending, individual customers purchase their own items. With pantry service, the company sponsors snacks and drinks for its team through a custom budget and delivery plan.",
+  },
+  {
+    question: "What happens when we need help?",
+    answer:
+      "You can call, text, or email the local ZenTen team directly. We coordinate product questions and service needs without sending you through a generic support queue.",
   },
 ];
 
 export default function Home() {
   return (
     <>
-      {/* Hero with video background */}
-      <section className="relative min-h-[85vh] flex items-center overflow-hidden">
-        <video
-          autoPlay
-          muted
-          loop
-          playsInline
-          className="absolute inset-0 w-full h-full object-contain sm:object-cover bg-navy scale-[1.25] sm:scale-100"
-        >
-          <source src="/hero-video.mp4" type="video/mp4" />
-        </video>
-        {/* Dark overlay for text readability */}
-        <div className="absolute inset-0 bg-navy/80" />
-        {/* Gradient accent at bottom */}
-        <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-navy to-transparent" />
+      <section className="relative isolate overflow-hidden bg-navy text-white">
+        <div className="hero-grid" aria-hidden="true" />
+        <div className="absolute -left-36 top-8 h-80 w-80 rounded-full bg-accent/20 blur-3xl" aria-hidden="true" />
+        <div className="absolute -right-40 bottom-0 h-96 w-96 rounded-full bg-sky/10 blur-3xl" aria-hidden="true" />
 
-        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-24 sm:py-32">
+        <div className="relative mx-auto grid min-h-[760px] max-w-7xl items-center gap-16 px-4 py-20 sm:px-6 lg:grid-cols-[1.08fr_0.92fr] lg:px-8 lg:py-24">
           <div className="max-w-3xl">
-            <p className="text-accent-light font-heading font-semibold text-sm sm:text-base tracking-wide uppercase mb-4">
-              North Dallas&apos;s Smart Vending Partner
-            </p>
-            <h1 className="font-heading text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-tight text-white">
-              Smart Vending for Modern Businesses
+            <div className="mb-7 inline-flex items-center gap-3 rounded-full border border-white/15 bg-white/[0.06] px-4 py-2 text-xs font-semibold tracking-[0.18em] text-sky uppercase backdrop-blur">
+              <span className="h-1.5 w-1.5 rounded-full bg-sky" aria-hidden="true" />
+              Owner-led vending across North DFW
+            </div>
+            <h1 className="font-heading text-[clamp(3rem,5.8vw,5rem)] font-semibold leading-[0.98] tracking-[-0.045em] text-balance">
+              Smart vending, fully managed.
             </h1>
-            <p className="mt-6 text-lg sm:text-xl text-white/70 leading-relaxed max-w-2xl">
-              We install, stock, and maintain modern vending machines at your
-              location — at zero cost to you.
+            <p className="mt-7 max-w-2xl text-lg leading-8 text-white/72 sm:text-xl">
+              ZenTen provides the equipment and handles stocking, routine
+              service, and maintenance. Employees, residents, and guests
+              purchase their own items.
             </p>
-            <div className="mt-10 flex flex-col sm:flex-row gap-4">
-              <a
-                href="tel:2144949985"
-                className="inline-flex items-center justify-center rounded-lg bg-accent px-8 py-4 text-base font-semibold text-white hover:bg-accent-light transition-colors duration-200 cursor-pointer shadow-lg shadow-accent/25"
+            <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+              <Link
+                href="/contact"
+                className="inline-flex min-h-14 items-center justify-center rounded-xl bg-accent px-7 py-3.5 text-base font-semibold text-white shadow-[0_18px_45px_rgba(3,105,161,0.32)] transition hover:-translate-y-0.5 hover:bg-accent-light focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky"
               >
-                Call or Text 214-494-9985
-              </a>
+                Check your location
+              </Link>
               <a
-                href="https://calendly.com/bryan-zentenvending/15-minute-meeting"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center rounded-lg border-2 border-white/20 bg-white/5 backdrop-blur-sm px-8 py-4 text-base font-semibold text-white hover:bg-white/15 transition-colors duration-200 cursor-pointer"
+                href="sms:2144949985"
+                className="inline-flex min-h-14 items-center justify-center rounded-xl border border-white/20 bg-white/[0.06] px-7 py-3.5 text-base font-semibold text-white backdrop-blur transition hover:-translate-y-0.5 hover:bg-white/12 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky"
               >
-                Book a Call
+                Text 214-494-9985
               </a>
+            </div>
+            <p className="mt-5 text-sm leading-6 text-white/52">
+              ZenTen charges qualifying hosts no equipment purchase, rental,
+              stocking, routine service, or maintenance fees. We confirm fit first.
+            </p>
+
+            <dl className="mt-12 grid max-w-2xl grid-cols-2 gap-x-8 gap-y-6 border-t border-white/12 pt-8 sm:grid-cols-4">
+              {[
+                ["Local", "Owner-led service"],
+                ["Modern", "Cashless checkout"],
+                ["Managed", "Stocking & support"],
+                ["Tailored", "Location-specific mix"],
+              ].map(([value, label]) => (
+                <div key={value}>
+                  <dt className="font-heading text-lg font-semibold text-white">{value}</dt>
+                  <dd className="mt-1 text-xs leading-5 text-white/48">{label}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+
+          <div className="mx-auto w-full max-w-[520px] lg:mx-0 lg:justify-self-end">
+            <div className="relative">
+              <div className="absolute -inset-5 rotate-3 rounded-[2rem] border border-white/10 bg-white/[0.04]" aria-hidden="true" />
+              <div className="relative overflow-hidden rounded-[1.65rem] border border-white/15 bg-white/8 p-2 shadow-[0_35px_90px_rgba(0,0,0,0.38)]">
+                <div className="relative aspect-[4/5] overflow-hidden rounded-[1.2rem] bg-slate-dark">
+                  <Image
+                    src="/machine-hero.jpg"
+                    alt="A stocked ZenTen smart vending cooler at a North Texas apartment community"
+                    fill
+                    loading="eager"
+                    fetchPriority="high"
+                    sizes="(max-width: 1024px) 90vw, 42vw"
+                    className="object-cover object-center"
+                  />
+                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy via-navy/70 to-transparent px-6 pb-6 pt-24">
+                    <p className="text-xs font-semibold tracking-[0.16em] text-sky uppercase">
+                      Real ZenTen installation
+                    </p>
+                    <p className="mt-2 font-heading text-xl font-semibold text-white">
+                      Stocked, cashless, and ready for everyday use
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div className="relative z-10 ml-auto mr-3 mt-5 max-w-[290px] rounded-2xl border border-white/15 bg-white p-5 text-navy shadow-2xl sm:mr-6">
+              <p className="text-[0.68rem] font-bold tracking-[0.16em] text-accent uppercase">Direct support</p>
+              <p className="mt-2 font-heading text-base font-semibold leading-6">
+                When you call, you reach the local team that knows your location.
+              </p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Trust bar */}
-      <section className="bg-white border-b border-border">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-6">
-          <div className="grid grid-cols-2 sm:flex sm:flex-wrap sm:justify-center gap-x-12 gap-y-4 text-sm text-text-muted font-medium">
-            <span className="flex items-center gap-2">
-              <svg className="h-5 w-5 text-accent" fill="currentColor" viewBox="0 0 20 20">
-                <path fillRule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clipRule="evenodd" />
-              </svg>
-              Zero Cost to You
-            </span>
-            <span className="flex items-center gap-2">
-              <svg className="h-5 w-5 text-accent" fill="currentColor" viewBox="0 0 20 20">
-                <path fillRule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clipRule="evenodd" />
-              </svg>
-              No Contracts
-            </span>
-            <span className="flex items-center gap-2">
-              <svg className="h-5 w-5 text-accent" fill="currentColor" viewBox="0 0 20 20">
-                <path fillRule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clipRule="evenodd" />
-              </svg>
-              We Handle Everything
-            </span>
-            <span className="flex items-center gap-2">
-              <svg className="h-5 w-5 text-accent" fill="currentColor" viewBox="0 0 20 20">
-                <path fillRule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clipRule="evenodd" />
-              </svg>
-              Local &amp; Family-Owned
-            </span>
+      <section className="border-b border-border bg-white" aria-label="ZenTen service highlights">
+        <div className="mx-auto grid max-w-7xl grid-cols-2 divide-x divide-y divide-border px-4 sm:px-6 md:grid-cols-4 md:divide-y-0 lg:px-8">
+          {[
+            "Serving North Dallas & North DFW",
+            "Cashless smart coolers",
+            "Product mix shaped by demand",
+            "Phone, text & email access",
+          ].map((item) => (
+            <p key={item} className="flex min-h-24 items-center px-4 py-5 text-sm font-semibold leading-5 text-navy sm:px-6">
+              <span className="mr-3 h-2 w-2 shrink-0 rounded-full bg-accent" aria-hidden="true" />
+              {item}
+            </p>
+          ))}
+        </div>
+      </section>
+
+      <section className="section-pad bg-bg">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid gap-12 lg:grid-cols-[0.7fr_1.3fr] lg:gap-20">
+            <div>
+              <p className="eyebrow">WHERE WE FIT</p>
+              <h2 className="section-title mt-4">Built for places people return to every day.</h2>
+              <p className="section-copy mt-6">
+                The best setups pair regular daily use with a visible, convenient
+                location. We&apos;ll help determine whether vending or a sponsored
+                pantry is the better match.
+              </p>
+              <Link href="/contact" className="text-link mt-8 inline-flex">
+                Tell us about your location <span aria-hidden="true">→</span>
+              </Link>
+            </div>
+            <div className="grid gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-2">
+              {locationTypes.map((location, index) => (
+                <article key={location.title} className="bg-white p-7 sm:p-8">
+                  <p className="font-heading text-sm font-semibold text-accent">0{index + 1}</p>
+                  <h3 className="mt-8 font-heading text-xl font-semibold text-navy">{location.title}</h3>
+                  <p className="mt-3 leading-7 text-text-muted">{location.description}</p>
+                </article>
+              ))}
+            </div>
           </div>
         </div>
       </section>
 
-      {/* How It Works */}
-      <section className="py-24 sm:py-32 bg-white">
+      <section className="section-pad bg-white">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <p className="text-accent font-heading font-semibold text-sm tracking-wide uppercase mb-3">
-              Simple Process
-            </p>
-            <h2 className="font-heading text-3xl sm:text-4xl font-bold text-navy">
-              How It Works
-            </h2>
-            <p className="mt-4 text-lg text-text-muted max-w-2xl mx-auto">
-              Getting a smart cooler in your space takes three simple steps.
+          <div className="mx-auto max-w-3xl text-center">
+            <p className="eyebrow">TWO WAYS TO SERVE YOUR PEOPLE</p>
+            <h2 className="section-title mt-4">Choose the experience, not the operational burden.</h2>
+            <p className="section-copy mx-auto mt-6">
+              Both programs are tailored and locally supported. The funding model
+              is the key difference.
             </p>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12">
-            {steps.map((step, index) => (
-              <div key={step.number} className="relative text-center">
-                {/* Connector line */}
-                {index < steps.length - 1 && (
-                  <div className="hidden md:block absolute top-8 left-[60%] w-[80%] h-[2px] bg-gradient-to-r from-accent/30 to-accent/10" />
-                )}
-                <div className="relative mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-accent text-white shadow-lg shadow-accent/20">
-                  <span className="font-heading text-2xl font-bold">
-                    {step.number}
-                  </span>
+
+          <div className="mt-14 grid gap-7 lg:grid-cols-2">
+            <article className="group relative overflow-hidden rounded-3xl bg-navy p-8 text-white shadow-[0_24px_60px_rgba(15,23,42,0.15)] sm:p-10">
+              <div className="absolute right-0 top-0 h-48 w-48 rounded-full bg-accent/20 blur-3xl" aria-hidden="true" />
+              <p className="relative text-xs font-bold tracking-[0.18em] text-sky uppercase">SMART VENDING</p>
+              <h3 className="relative mt-5 font-heading text-3xl font-semibold tracking-tight">Customers purchase what they want.</h3>
+              <p className="relative mt-5 max-w-xl text-lg leading-8 text-white/68">
+                For qualifying locations, ZenTen provides the equipment and
+                handles stocking, routine service, and maintenance. Employees,
+                residents, and guests purchase their own items.
+              </p>
+              <ul className="relative mt-8 space-y-3 text-sm text-white/76">
+                {[
+                  "No equipment purchase or rental fee charged to qualifying hosts",
+                  "No stocking, routine service, or maintenance fee charged to qualifying hosts",
+                  "Cashless customers purchase their own items",
+                ].map((item) => (
+                  <li key={item} className="flex gap-3">
+                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-sky" aria-hidden="true" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+              <Link href="/smart-vending" className="relative mt-9 inline-flex items-center gap-2 font-semibold text-sky transition group-hover:gap-3">
+                Explore smart vending <span aria-hidden="true">→</span>
+              </Link>
+            </article>
+
+            <article className="group relative overflow-hidden rounded-3xl border border-border bg-bg p-8 shadow-[0_24px_60px_rgba(15,23,42,0.07)] sm:p-10">
+              <p className="text-xs font-bold tracking-[0.18em] text-accent uppercase">PANTRY SERVICE</p>
+              <h3 className="mt-5 font-heading text-3xl font-semibold tracking-tight text-navy">Your company sponsors the experience.</h3>
+              <p className="mt-5 max-w-xl text-lg leading-8 text-text-muted">
+                We build a custom employer-funded program around your team size,
+                preferences, budget, and desired service cadence—without a vending
+                machine in the room.
+              </p>
+              <ul className="mt-8 space-y-3 text-sm text-text-muted">
+                {[
+                  "Custom scope and budget",
+                  "Curated snacks, drinks, and pantry essentials",
+                  "Delivery and replenishment plan shaped to your office",
+                ].map((item) => (
+                  <li key={item} className="flex gap-3">
+                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+              <Link href="/pantry-service" className="text-link mt-9 inline-flex group-hover:gap-3">
+                Explore pantry service <span aria-hidden="true">→</span>
+              </Link>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section className="section-pad overflow-hidden bg-bg">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
+            <div className="relative">
+              <div className="grid grid-cols-2 gap-4">
+                <div className="relative mt-12 aspect-[3/4] overflow-hidden rounded-3xl shadow-xl">
+                  <Image
+                    src="/machine-snacks.jpeg"
+                    alt="ZenTen smart vending cooler stocked with snacks"
+                    fill
+                    sizes="(max-width: 1024px) 44vw, 22vw"
+                    className="object-cover"
+                  />
                 </div>
-                <h3 className="font-heading text-xl font-semibold text-navy mb-3">
-                  {step.title}
-                </h3>
-                <p className="text-text-muted leading-relaxed">
-                  {step.description}
-                </p>
+                <div className="relative aspect-[3/4] overflow-hidden rounded-3xl shadow-xl">
+                  <Image
+                    src="/machine-full.jpeg"
+                    alt="ZenTen smart vending cooler stocked with drinks"
+                    fill
+                    sizes="(max-width: 1024px) 44vw, 22vw"
+                    className="object-cover"
+                  />
+                </div>
               </div>
+              <div className="absolute -bottom-5 left-1/2 w-[78%] -translate-x-1/2 rounded-2xl border border-border bg-white p-5 text-center shadow-xl">
+                <p className="text-xs font-bold tracking-[0.16em] text-accent uppercase">REAL EQUIPMENT. REAL LOCATION.</p>
+                <p className="mt-1 font-heading font-semibold text-navy">A ZenTen installation in Denton, Texas</p>
+              </div>
+            </div>
+
+            <div>
+              <p className="eyebrow">FROM FIRST CALL TO EVERYDAY USE</p>
+              <h2 className="section-title mt-4">A straightforward process, with an owner in the loop.</h2>
+              <div className="mt-10 space-y-8">
+                {process.map((step) => (
+                  <article key={step.number} className="grid grid-cols-[3.5rem_1fr] gap-5 border-b border-border pb-8 last:border-0 last:pb-0">
+                    <p className="font-heading text-sm font-semibold text-accent">{step.number}</p>
+                    <div>
+                      <h3 className="font-heading text-xl font-semibold text-navy">{step.title}</h3>
+                      <p className="mt-2 leading-7 text-text-muted">{step.description}</p>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section-pad relative overflow-hidden bg-navy text-white">
+        <div className="hero-grid opacity-50" aria-hidden="true" />
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
+            <div>
+              <p className="eyebrow text-sky">THE TECHNOLOGY</p>
+              <h2 className="section-title mt-4 text-white">Modern for the customer. Useful for the service team.</h2>
+              <p className="mt-6 max-w-xl text-lg leading-8 text-white/62">
+                The hardware should make buying simple. The data behind it should
+                help ZenTen make better stocking and service decisions.
+              </p>
+            </div>
+            <div className="grid gap-px overflow-hidden rounded-2xl border border-white/12 bg-white/12 sm:grid-cols-2">
+              {technology.map((item) => (
+                <article key={item.title} className="bg-navy/90 p-7 sm:p-8">
+                  <p className="text-[0.68rem] font-bold tracking-[0.18em] text-sky">{item.eyebrow}</p>
+                  <h3 className="mt-5 font-heading text-xl font-semibold">{item.title}</h3>
+                  <p className="mt-3 leading-7 text-white/58">{item.description}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section-pad bg-white">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid gap-12 lg:grid-cols-[0.72fr_1.28fr] lg:gap-20">
+            <div>
+              <p className="eyebrow">CLIENT NOTES</p>
+              <h2 className="section-title mt-4">The amenity should make the location look good.</h2>
+              <p className="section-copy mt-6">
+                These comments came from property teams after bringing ZenTen
+                vending into their communities.
+              </p>
+            </div>
+            <div className="grid gap-6">
+              <figure className="rounded-3xl border border-border bg-bg p-8 sm:p-10">
+                <blockquote className="font-heading text-2xl font-medium leading-10 tracking-tight text-navy">
+                  “The vending machine looks great!! Love it. Our residents and
+                  guests are going to love it being here.”
+                </blockquote>
+                <figcaption className="mt-7 border-t border-border pt-5">
+                  <p className="font-semibold text-navy">John Thacker</p>
+                  <p className="mt-1 text-sm text-text-muted">Assistant Manager, Wade Crossing Apartments · Frisco</p>
+                </figcaption>
+              </figure>
+              <figure className="rounded-3xl bg-navy p-8 text-white sm:p-10">
+                <blockquote className="font-heading text-2xl font-medium leading-10 tracking-tight">
+                  “I was the first customer! We show the smart cooler during our
+                  property tours and include it in our monthly resident emails.”
+                </blockquote>
+                <figcaption className="mt-7 border-t border-white/12 pt-5">
+                  <p className="font-semibold">Christopher Guilliani</p>
+                  <p className="mt-1 text-sm text-white/56">Community Manager, City North Apartments · Dallas</p>
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section-pad border-y border-border bg-bg">
+        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+          <div className="text-center">
+            <p className="eyebrow">COMMON QUESTIONS</p>
+            <h2 className="section-title mt-4">Before we talk, here are the basics.</h2>
+          </div>
+          <div className="mt-12 divide-y divide-border border-y border-border">
+            {faqs.map((faq) => (
+              <details key={faq.question} className="group py-6">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-6 font-heading text-lg font-semibold text-navy focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">
+                  {faq.question}
+                  <span className="text-2xl font-light text-accent transition group-open:rotate-45" aria-hidden="true">+</span>
+                </summary>
+                <p className="max-w-3xl pt-4 leading-7 text-text-muted">{faq.answer}</p>
+              </details>
             ))}
           </div>
         </div>
       </section>
 
-      {/* What We Offer */}
-      <section className="py-24 sm:py-32 relative overflow-hidden">
-        {/* Subtle background pattern */}
-        <div className="absolute inset-0 opacity-[0.02]" style={{ backgroundImage: 'radial-gradient(circle at 1px 1px, #0F172A 1px, transparent 0)', backgroundSize: '40px 40px' }} />
-        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <p className="text-accent font-heading font-semibold text-sm tracking-wide uppercase mb-3">
-              Our Services
-            </p>
-            <h2 className="font-heading text-3xl sm:text-4xl font-bold text-navy">
-              What We Offer
-            </h2>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
-            {/* Smart Vending Card */}
-            <div className="group rounded-2xl bg-white border border-border p-8 lg:p-10 hover:shadow-xl hover:border-accent/20 transition-all duration-300">
-              <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-xl bg-accent/10 text-accent group-hover:bg-accent group-hover:text-white transition-colors duration-300">
-                <svg className="h-7 w-7" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M8.25 3v1.5M4.5 8.25H3m18 0h-1.5M4.5 12H3m18 0h-1.5m-15 3.75H3m18 0h-1.5M8.25 19.5V21M12 3v1.5m0 15V21m3.75-18v1.5m0 15V21m-9-1.5h10.5a2.25 2.25 0 002.25-2.25V6.75a2.25 2.25 0 00-2.25-2.25H6.75A2.25 2.25 0 004.5 6.75v10.5a2.25 2.25 0 002.25 2.25z" />
-                </svg>
-              </div>
-              <h3 className="font-heading text-2xl font-bold text-navy mb-4">
-                Smart Vending
-              </h3>
-              <p className="text-text-muted leading-relaxed mb-6">
-                Touchscreen smart coolers with cashless payment, stocked with
-                drinks and snacks your team actually wants. Perfect for lobbies,
-                breakrooms, and common areas.
-              </p>
-              <Link
-                href="/smart-vending"
-                className="inline-flex items-center text-accent font-semibold hover:text-accent-light transition-colors duration-200 cursor-pointer group/link"
-              >
-                Learn More
-                <svg className="ml-2 h-4 w-4 group-hover/link:translate-x-1 transition-transform duration-200" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
-                </svg>
-              </Link>
-            </div>
-
-            {/* Pantry Service Card */}
-            <div className="group rounded-2xl bg-white border border-border p-8 lg:p-10 hover:shadow-xl hover:border-accent/20 transition-all duration-300">
-              <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-xl bg-accent/10 text-accent group-hover:bg-accent group-hover:text-white transition-colors duration-300">
-                <svg className="h-7 w-7" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007zM8.625 10.5a.375.375 0 11-.75 0 .375.375 0 01.75 0zm7.5 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" />
-                </svg>
-              </div>
-              <h3 className="font-heading text-2xl font-bold text-navy mb-4">
-                Pantry Service
-              </h3>
-              <p className="text-text-muted leading-relaxed mb-6">
-                We deliver curated snacks and drinks directly to your office
-                pantry. No machine needed — just a fully stocked kitchen your
-                team loves.
-              </p>
-              <Link
-                href="/pantry-service"
-                className="inline-flex items-center text-accent font-semibold hover:text-accent-light transition-colors duration-200 cursor-pointer group/link"
-              >
-                Learn More
-                <svg className="ml-2 h-4 w-4 group-hover/link:translate-x-1 transition-transform duration-200" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
-                </svg>
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Technology */}
-      <section className="py-24 sm:py-32 bg-navy text-white relative overflow-hidden">
-        {/* Decorative gradient blobs */}
-        <div className="absolute -top-40 -right-40 w-80 h-80 bg-accent/10 rounded-full blur-3xl" />
-        <div className="absolute -bottom-40 -left-40 w-80 h-80 bg-accent-light/10 rounded-full blur-3xl" />
-
-        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <p className="text-accent-light font-heading font-semibold text-sm tracking-wide uppercase mb-3">
-              The Technology
-            </p>
-            <h2 className="font-heading text-3xl sm:text-4xl font-bold">
-              Smart Technology, Simple Experience
-            </h2>
-            <p className="mt-4 text-lg text-white/60 max-w-2xl mx-auto">
-              Our smart coolers use the latest technology so your people get a
-              seamless, modern experience.
-            </p>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-            {features.map((feature) => (
-              <div
-                key={feature.title}
-                className="text-center rounded-2xl bg-white/5 backdrop-blur-sm border border-white/10 p-8 hover:bg-white/10 transition-colors duration-300"
-              >
-                <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-xl bg-accent/20 text-accent-light">
-                  {feature.icon}
-                </div>
-                <h3 className="font-heading text-lg font-semibold mb-2">
-                  {feature.title}
-                </h3>
-                <p className="text-sm text-white/60 leading-relaxed">
-                  {feature.description}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Social Proof */}
-      <section className="py-24 sm:py-32 bg-white">
+      <section className="section-pad bg-white">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <p className="text-accent font-heading font-semibold text-sm tracking-wide uppercase mb-3">
-              Our Clients
-            </p>
-            <h2 className="font-heading text-3xl sm:text-4xl font-bold text-navy">
-              Trusted Across North Dallas
-            </h2>
-            <p className="mt-4 text-lg text-text-muted">
-              Serving locations in Dallas, Frisco, and Denton.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-            <div className="rounded-2xl border border-border bg-bg p-8 relative">
-              <svg className="absolute top-6 right-6 h-8 w-8 text-accent/10" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z" />
-              </svg>
-              <div className="flex gap-1 mb-4">
-                {[...Array(5)].map((_, i) => (
-                  <svg key={i} className="h-5 w-5 text-yellow-400" viewBox="0 0 20 20" fill="currentColor">
-                    <path fillRule="evenodd" d="M10.868 2.884c-.321-.772-1.415-.772-1.736 0l-1.83 4.401-4.753.381c-.833.067-1.171 1.107-.536 1.651l3.62 3.102-1.106 4.637c-.194.813.691 1.456 1.405 1.02L10 15.591l4.069 2.485c.713.436 1.598-.207 1.404-1.02l-1.106-4.637 3.62-3.102c.635-.544.297-1.584-.536-1.65l-4.752-.382-1.831-4.401z" clipRule="evenodd" />
-                  </svg>
-                ))}
-              </div>
-              <p className="text-text-muted italic leading-relaxed mb-6">
-                &ldquo;The vending machine looks great!! Love it. Our residents
-                and guests are going to love it being here.&rdquo;
+          <div className="relative overflow-hidden rounded-[2rem] bg-navy px-6 py-16 text-center text-white shadow-[0_30px_80px_rgba(15,23,42,0.2)] sm:px-12 lg:py-20">
+            <div className="hero-grid opacity-50" aria-hidden="true" />
+            <div className="relative mx-auto max-w-3xl">
+              <p className="eyebrow text-sky">A QUICK FIT CHECK IS ENOUGH TO START</p>
+              <h2 className="mt-4 font-heading text-3xl font-semibold tracking-[-0.035em] sm:text-5xl">
+                Tell us about your space. We&apos;ll tell you what makes sense.
+              </h2>
+              <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-white/65">
+                Start with a 15-minute call, a text, or an email. No elaborate
+                proposal request required.
               </p>
-              <div>
-                <p className="font-heading font-semibold text-navy">
-                  John Thacker
-                </p>
-                <p className="text-sm text-text-muted">
-                  Assistant Manager, Wade Crossing Apartments — Frisco
-                </p>
-              </div>
-            </div>
-            <div className="rounded-2xl border border-border bg-bg p-8 relative">
-              <svg className="absolute top-6 right-6 h-8 w-8 text-accent/10" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z" />
-              </svg>
-              <div className="flex gap-1 mb-4">
-                {[...Array(5)].map((_, i) => (
-                  <svg key={i} className="h-5 w-5 text-yellow-400" viewBox="0 0 20 20" fill="currentColor">
-                    <path fillRule="evenodd" d="M10.868 2.884c-.321-.772-1.415-.772-1.736 0l-1.83 4.401-4.753.381c-.833.067-1.171 1.107-.536 1.651l3.62 3.102-1.106 4.637c-.194.813.691 1.456 1.405 1.02L10 15.591l4.069 2.485c.713.436 1.598-.207 1.404-1.02l-1.106-4.637 3.62-3.102c.635-.544.297-1.584-.536-1.65l-4.752-.382-1.831-4.401z" clipRule="evenodd" />
-                  </svg>
-                ))}
-              </div>
-              <p className="text-text-muted italic leading-relaxed mb-6">
-                &ldquo;I was the first customer! We show the smart cooler
-                during our property tours and include it in our monthly
-                resident emails.&rdquo;
-              </p>
-              <div>
-                <p className="font-heading font-semibold text-navy">
-                  Christopher Guilliani
-                </p>
-                <p className="text-sm text-text-muted">
-                  Community Manager, City North Apartments — Dallas
-                </p>
+              <div className="mt-9">
+                <CTAButtons variant="dark" />
               </div>
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* Final CTA */}
-      <section className="py-24 sm:py-32 relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-bg via-white to-bg" />
-        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="font-heading text-3xl sm:text-4xl font-bold text-navy mb-4">
-            Let&apos;s find the right fit for your space
-          </h2>
-          <p className="text-lg text-text-muted mb-10 max-w-2xl mx-auto">
-            Whether you need a smart cooler in your lobby or a stocked pantry
-            in your breakroom, we&apos;ll make it happen.
-          </p>
-          <CTAButtons />
         </div>
       </section>
     </>

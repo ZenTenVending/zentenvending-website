@@ -1,106 +1,84 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { CTAButtons } from "@/components/CTAButtons";
 
 export const metadata: Metadata = {
-  title: "About | ZenTen Vending",
+  title: "About ZenTen Vending",
   description:
-    "ZenTen Vending is a family-owned smart vending business serving North Dallas. When you call, you get Bryan or Chris — not a call center.",
+    "Meet the local owners behind ZenTen Vending and learn why they built an owner-led smart vending service for North Dallas and North DFW.",
+  alternates: { canonical: "/about" },
 };
+
+const principles = [
+  {
+    number: "01",
+    title: "Stay reachable",
+    description:
+      "Clients can call, text, or email the local team instead of working through a generic support queue.",
+  },
+  {
+    number: "02",
+    title: "Fit the location",
+    description:
+      "The machine, product mix, and service plan should reflect the people who actually use the space.",
+  },
+  {
+    number: "03",
+    title: "Keep improving",
+    description:
+      "Purchase patterns and direct feedback help guide product changes after the initial setup.",
+  },
+];
 
 export default function About() {
   return (
     <>
-      {/* Hero */}
-      <section className="bg-navy text-white">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-24 sm:py-32">
-          <div className="max-w-3xl">
-            <h1 className="font-heading text-4xl sm:text-5xl font-bold tracking-tight leading-tight">
-              Local Owners. Real Service.
+      <section className="relative isolate overflow-hidden bg-navy text-white">
+        <div className="hero-grid" aria-hidden="true" />
+        <div className="absolute -right-32 top-0 h-96 w-96 rounded-full bg-accent/18 blur-3xl" aria-hidden="true" />
+        <div className="relative mx-auto grid max-w-7xl gap-12 px-4 py-24 sm:px-6 sm:py-32 lg:grid-cols-[0.85fr_1.15fr] lg:items-end lg:px-8">
+          <div>
+            <p className="eyebrow text-sky">ABOUT ZENTEN</p>
+            <h1 className="mt-5 font-heading text-5xl font-semibold leading-[1.02] tracking-[-0.045em] sm:text-6xl">
+              <span className="block">Local owners.</span>{" "}
+              <span className="block">Real accountability.</span>
             </h1>
-            <p className="mt-6 text-lg sm:text-xl text-white/70 leading-relaxed">
-              ZenTen Vending is a family-owned business serving North Dallas.
-              When you call, you get Bryan or Chris — not a call center.
+          </div>
+          <div className="max-w-2xl lg:pb-1">
+            <p className="text-xl leading-9 text-white/68 sm:text-2xl">
+              ZenTen pairs modern vending technology with the kind of direct,
+              hands-on service that only works when the people behind the
+              business stay involved.
             </p>
           </div>
         </div>
       </section>
 
-      {/* Team */}
-      <section className="py-24 sm:py-32">
+      <section className="section-pad bg-white">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl mx-auto">
-            <h2 className="font-heading text-3xl font-bold text-navy mb-8">
-              Meet the Team
-            </h2>
-            <p className="text-text-muted text-lg leading-relaxed mb-12">
-              We started ZenTen because we saw an industry full of unreliable
-              vendors — companies that don&apos;t pick up the phone, don&apos;t
-              restock on time, and don&apos;t treat their locations like real
-              partners. We do things differently.
-            </p>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
-              {/* Bryan */}
-              <div>
-                <div className="rounded-2xl overflow-hidden aspect-[4/5] mb-6">
-                  <Image
-                    src="/bryan.jpeg"
-                    alt="Bryan - Co-Owner of ZenTen Vending"
-                    width={400}
-                    height={500}
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-                <h3 className="font-heading text-xl font-bold text-navy">
-                  Bryan
-                </h3>
-                <p className="text-accent font-medium mb-3">Co-Owner</p>
-                <p className="text-text-muted leading-relaxed">
-                  Bryan is a multi-venture entrepreneur based in Prosper,
-                  Texas, with a background in technology, operations, and
-                  building systems that run without friction. He founded ZenTen
-                  Vending after noticing the same problem across industries —
-                  employees, residents, and visitors want convenient access to
-                  cold drinks, snacks, and essentials, but traditional vending
-                  is clunky, outdated, and a hassle for the businesses hosting
-                  it.
+          <div className="grid gap-12 lg:grid-cols-[0.72fr_1.28fr] lg:gap-20">
+            <div>
+              <p className="eyebrow">WHY WE STARTED</p>
+              <h2 className="section-title mt-4">We saw room for a better kind of vending partner.</h2>
+            </div>
+            <div className="max-w-3xl">
+              <p className="font-heading text-2xl font-medium leading-10 tracking-tight text-navy sm:text-3xl sm:leading-[1.45]">
+                The technology had moved forward. The service experience often
+                had not.
+              </p>
+              <div className="mt-8 grid gap-6 text-lg leading-8 text-text-muted sm:grid-cols-2">
+                <p>
+                  We saw businesses and communities looking for a more polished
+                  on-site amenity, while property teams were still expected to
+                  chase vendors, guess what should be stocked, or live with
+                  outdated equipment.
                 </p>
-                <p className="text-text-muted leading-relaxed mt-4">
-                  ZenTen&apos;s approach is different. The company places and
-                  fully operates modern smart coolers and pantry solutions at
-                  client locations — no upfront cost, no maintenance burden, and
-                  a better experience for the people they serve. Whether
-                  it&apos;s an apartment community, a hospital break room, or a
-                  corporate office, ZenTen handles everything from stocking to
-                  servicing so clients can offer more without doing more.
-                </p>
-                <p className="text-text-muted leading-relaxed mt-4">
-                  Bryan&apos;s philosophy is simple: if a service creates work
-                  for the client, it&apos;s not a service. ZenTen is built
-                  around that principle.
-                </p>
-              </div>
-
-              {/* Chris */}
-              <div>
-                <div className="rounded-2xl bg-bg border-2 border-dashed border-border aspect-[4/5] flex items-center justify-center mb-6">
-                  <div className="text-center">
-                    <svg className="mx-auto h-16 w-16 text-text-muted/30" fill="none" viewBox="0 0 24 24" strokeWidth={1} stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
-                    </svg>
-                    <p className="mt-2 text-sm text-text-muted/60">
-                      Chris&apos;s photo
-                    </p>
-                  </div>
-                </div>
-                <h3 className="font-heading text-xl font-bold text-navy">
-                  Chris
-                </h3>
-                <p className="text-accent font-medium mb-3">Co-Owner</p>
-                <p className="text-text-muted leading-relaxed">
-                  Bio goes here — a couple sentences about Chris&apos;s
-                  background and role at ZenTen.
+                <p>
+                  ZenTen was built around a simple response: combine modern,
+                  cashless equipment with local owners who answer the phone,
+                  learn the location, and remain part of the service after
+                  installation.
                 </p>
               </div>
             </div>
@@ -108,67 +86,124 @@ export default function About() {
         </div>
       </section>
 
-      {/* Why ZenTen */}
-      <section className="py-24 sm:py-32 bg-white">
+      <section className="section-pad border-y border-border bg-bg">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl mx-auto">
-            <h2 className="font-heading text-3xl font-bold text-navy mb-12">
-              Why ZenTen
-            </h2>
-            <div className="space-y-8">
-              {[
-                {
-                  title: "We actually pick up the phone",
-                  description:
-                    "When you call, you get one of us. Not a recording, not a ticket system — a real person who knows your location.",
-                },
-                {
-                  title: "We show up when we say we will",
-                  description:
-                    "Restocking, maintenance, product changes — we handle it on schedule, every time. No chasing us down.",
-                },
-                {
-                  title: "We follow through",
-                  description:
-                    "If we say we'll do something, we do it. Restocking day, service calls, product changes — you'll never have to chase us down twice.",
-                },
-                {
-                  title: "We're local",
-                  description:
-                    "We live and work in North Dallas. Your location isn't a number on a spreadsheet — it's down the road from us.",
-                },
-              ].map((item) => (
-                <div
-                  key={item.title}
-                  className="border-l-4 border-accent pl-6"
-                >
-                  <h3 className="font-heading text-lg font-semibold text-navy mb-1">
-                    {item.title}
-                  </h3>
-                  <p className="text-text-muted leading-relaxed">
-                    {item.description}
+          <div className="mx-auto max-w-3xl text-center">
+            <p className="eyebrow">THE OWNERS</p>
+            <h2 className="section-title mt-4">Two people behind one service standard.</h2>
+            <p className="section-copy mx-auto mt-6">
+              Both owners stay close to the work and accessible to the clients
+              ZenTen serves.
+            </p>
+          </div>
+
+          <div className="mt-14 grid gap-7 lg:grid-cols-2">
+            <article className="overflow-hidden rounded-3xl border border-border bg-white shadow-[0_20px_60px_rgba(15,23,42,0.08)]">
+              <div className="grid sm:grid-cols-[0.9fr_1.1fr]">
+                <div className="relative min-h-[360px] bg-slate-dark sm:min-h-[470px]">
+                  <Image
+                    src="/bryan-profile.jpg"
+                    alt="Bryan, co-owner of ZenTen Vending"
+                    fill
+                    sizes="(max-width: 640px) 100vw, 25vw"
+                    className="object-cover object-center"
+                  />
+                </div>
+                <div className="flex flex-col justify-between p-7 sm:p-8">
+                  <div>
+                    <p className="text-xs font-bold tracking-[0.18em] text-accent uppercase">CO-OWNER</p>
+                    <h3 className="mt-4 font-heading text-3xl font-semibold text-navy">Bryan</h3>
+                    <p className="mt-5 leading-7 text-text-muted">
+                      Bryan brings a background in technology, operations, and
+                      building practical systems. At ZenTen, he focuses on using
+                      modern tools and responsive local service to make vending
+                      easier for the locations that host it.
+                    </p>
+                  </div>
+                  <p className="mt-8 border-t border-border pt-5 font-heading text-sm font-semibold leading-6 text-navy">
+                    Focus: systems, operations, and the client experience.
                   </p>
                 </div>
+              </div>
+            </article>
+
+            <article className="overflow-hidden rounded-3xl border border-border bg-white shadow-[0_20px_60px_rgba(15,23,42,0.08)]">
+              <div className="grid sm:grid-cols-[0.9fr_1.1fr]">
+                <div className="relative min-h-[360px] bg-slate-dark sm:min-h-[470px]">
+                  <Image
+                    src="/chris-profile.jpg"
+                    alt="Chris, co-owner of ZenTen Vending"
+                    fill
+                    sizes="(max-width: 640px) 100vw, 25vw"
+                    className="object-cover object-[50%_28%]"
+                  />
+                </div>
+                <div className="flex flex-col justify-between p-7 sm:p-8">
+                  <div>
+                    <p className="text-xs font-bold tracking-[0.18em] text-accent uppercase">CO-OWNER</p>
+                    <h3 className="mt-4 font-heading text-3xl font-semibold text-navy">Chris</h3>
+                    <p className="mt-5 leading-7 text-text-muted">
+                      As a co-owner, Chris is part of the hands-on team behind
+                      ZenTen&apos;s local service and client relationships. He
+                      helps keep the company focused on listening well, following
+                      through, and making the experience straightforward.
+                    </p>
+                  </div>
+                  <p className="mt-8 border-t border-border pt-5 font-heading text-sm font-semibold leading-6 text-navy">
+                    Focus: relationships, follow-through, and local service.
+                  </p>
+                </div>
+              </div>
+            </article>
+          </div>
+
+        </div>
+      </section>
+
+      <section className="section-pad bg-white">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid gap-12 lg:grid-cols-[0.72fr_1.28fr] lg:gap-20">
+            <div>
+              <p className="eyebrow">HOW WE WORK</p>
+              <h2 className="section-title mt-4">Simple principles. Visible in the service.</h2>
+              <p className="section-copy mt-6">
+                Good service starts with a clear offer, direct communication,
+                and accountability for the work after installation.
+              </p>
+            </div>
+            <div className="divide-y divide-border border-y border-border">
+              {principles.map((principle) => (
+                <article key={principle.number} className="grid grid-cols-[3.5rem_1fr] gap-5 py-7 sm:py-8">
+                  <p className="font-heading text-sm font-semibold text-accent">{principle.number}</p>
+                  <div>
+                    <h3 className="font-heading text-xl font-semibold text-navy">{principle.title}</h3>
+                    <p className="mt-2 leading-7 text-text-muted">{principle.description}</p>
+                  </div>
+                </article>
               ))}
             </div>
           </div>
         </div>
       </section>
 
-      {/* Service Area */}
-      <section className="py-24 sm:py-32">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="font-heading text-3xl font-bold text-navy mb-4">
-            Serving North Dallas
-          </h2>
-          <p className="text-lg text-text-muted mb-4 max-w-2xl mx-auto">
-            From Uptown Dallas to Denton to McKinney — and everywhere in
-            between. If you&apos;re in North DFW, we&apos;re in your area.
-          </p>
-          <p className="text-text-muted mb-10">
-            Currently serving locations in Dallas, Frisco, and Denton.
-          </p>
-          <CTAButtons />
+      <section className="section-pad bg-navy text-white">
+        <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-[1fr_auto] lg:px-8">
+          <div className="max-w-3xl">
+            <p className="eyebrow text-sky">NORTH DALLAS & NORTH DFW</p>
+            <h2 className="mt-4 font-heading text-3xl font-semibold tracking-[-0.035em] sm:text-5xl">
+              Close enough to know the location. Accessible enough to help.
+            </h2>
+            <p className="mt-5 text-lg leading-8 text-white/62">
+              If your workplace or community is in North DFW, tell us where you
+              are and what you need. We&apos;ll confirm service fit directly.
+            </p>
+          </div>
+          <div className="lg:min-w-[330px]">
+            <CTAButtons variant="dark" center={false} />
+            <Link href="/contact#current-clients" className="mt-5 inline-flex text-sm font-semibold text-sky hover:text-white">
+              Already a client? Contact the local team <span className="ml-2" aria-hidden="true">→</span>
+            </Link>
+          </div>
         </div>
       </section>
     </>
